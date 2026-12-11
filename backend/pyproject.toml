@@ -1,0 +1,27 @@
+[project]
+name = "allod-backend"
+version = "0.1.0"
+description = "Allod: self-hosted, offline-first todo app (server)"
+readme = "README.md"
+license = "AGPL-3.0"
+requires-python = "==3.15.2"
+dependencies = [
+    "django==6.1.4",
+    "django-rest-knox==6.0.0",
+    "djangorestframework==3.18.3",
+    "drf-spectacular==0.30.0",
+    "psycopg==3.3.10",
+]
+
+[tool.uv]
+add-bounds = "exact"
+package = false
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["*/migrations/*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "DJ", "S", "SIM", "RUF"]
+ignore = ["S101"]        # assert is fine in tests
