@@ -1,5 +1,4 @@
 repos:
-  # General hygiene, whole repo
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:
@@ -11,7 +10,6 @@ repos:
       - id: check-added-large-files
       - id: detect-private-key
 
-  # Python: only files in server/
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.17.7
     hooks:
@@ -21,7 +19,14 @@ repos:
       - id: ruff-format
         files: ^backend/
 
-  # JS/TS: uses the versions from your root package.json
+  - repo: https://github.com/astral-sh/ty-pre-commit
+    rev: v1.5.0
+    hooks:
+      - id: ty
+        args: [--directory=backend]
+        files: ^backend/
+        always_run: false
+
   - repo: local
     hooks:
       - id: oxlint
