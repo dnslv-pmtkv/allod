@@ -31,11 +31,11 @@ repos:
     hooks:
       - id: oxlint
         name: oxlint
-        entry: npx oxlint --fix
+        entry: npx --prefix web -- oxlint --fix
         language: system
         files: ^(web|mobile|packages)/.*\.(ts|tsx|js|jsx|mjs|cjs)$
       - id: prettier
         name: prettier
-        entry: npx prettier --write --ignore-unknown
+        entry: npx --prefix web -- prettier --write --ignore-unknown
         language: system
         files: ^(web|mobile|packages)/

@@ -15,19 +15,6 @@ dependencies = [
     "psycopg2==2.9.13",
 ]
 
-[tool.uv]
-add-bounds = "exact"
-package = false
-
-[tool.ruff]
-line-length = 120
-target-version = "py312"
-extend-exclude = ["*/migrations/*"]
-
-[tool.ruff.lint]
-select = ["E", "F", "W", "I", "B", "UP", "DJ", "S", "SIM", "RUF"]
-ignore = ["S101"]        # assert is fine in tests
-
 [dependency-groups]
 dev = [
     "django-debug-toolbar==9.0.0",
@@ -42,3 +29,19 @@ dev = [
     "ruff==0.17.8",
     "ty==1.5.0",
 ]
+
+[tool.uv]
+add-bounds = "exact"
+package = false
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["*/migrations/*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "DJ", "S", "SIM", "RUF"]
+ignore = ["S101"]        # assert is fine in tests
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "allod.config.settings.django.test"
