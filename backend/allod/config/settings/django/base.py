@@ -21,9 +21,18 @@ DEBUG = env.bool("DEBUG", default=True)
 ALLOWED_HOSTS = env.list("ALLOWED_HOSTS", default=["*"])
 
 
-LOCAL_APPS = ["allod.core.apps.CoreConfig"]
+LOCAL_APPS = [
+    "allod.core.apps.CoreConfig",
+    "allod.users.apps.UsersConfig",
+]
 
-THIRD_PARTY_APPS = []
+
+THIRD_PARTY_APPS = [
+    "django.contrib.postgres",
+    "rest_framework",
+    "django_extensions",
+    "knox",
+]
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -73,6 +82,7 @@ DATABASES = {
 }
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
+AUTH_USER_MODEL = "users.User"
 
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators

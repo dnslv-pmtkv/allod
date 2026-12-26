@@ -16,8 +16,14 @@ Including another URLconf
 """
 
 from django.contrib import admin
-from django.urls import path
+from django.urls import include, path
+
+api_patterns = [
+    path("auth/", include(("allod.users.urls.auth", "auth"))),
+    path("users/", include(("allod.users.urls.users", "users"))),
+]
 
 urlpatterns = [
     path("admin/", admin.site.urls),
+    path("api/", include((api_patterns, "api"))),
 ]
