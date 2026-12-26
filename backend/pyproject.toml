@@ -44,5 +44,8 @@ extend-exclude = ["*/migrations/*"]
 select = ["E", "F", "W", "I", "B", "UP", "DJ", "S", "SIM", "RUF"]
 ignore = ["S101"]        # assert is fine in tests
 
+[tool.ty.src]
+exclude = ["**/migrations/"]
+
 [tool.pytest.ini_options]
 DJANGO_SETTINGS_MODULE = "allod.config.settings.django.test"
