@@ -1,14 +1,9 @@
-import { useId, type InputHTMLAttributes } from "react";
+import { useId, type InputHTMLAttributes } from 'react';
 
-import { Icon, type IconName } from "@/components/Icon";
-import {
-  Field,
-  FieldDescription,
-  FieldError,
-  FieldLabel,
-} from "@/components/ui/field";
-import { Input } from "@/components/ui/input";
-import { cn } from "@/lib/utils";
+import { Icon, type IconName } from '@/components/Icon';
+import { Field, FieldDescription, FieldError, FieldLabel } from '@/components/ui/field';
+import { Input } from '@/components/ui/input';
+import { cn } from '@/lib/utils';
 
 export interface TextFieldProps extends InputHTMLAttributes<HTMLInputElement> {
   label?: string;
@@ -20,15 +15,7 @@ export interface TextFieldProps extends InputHTMLAttributes<HTMLInputElement> {
 }
 
 // Design: design/system/components/TextField.md. `className` goes on the outer field.
-export function TextField({
-  label,
-  hint,
-  error,
-  icon,
-  id,
-  className,
-  ...props
-}: TextFieldProps) {
+export function TextField({ label, hint, error, icon, id, className, ...props }: TextFieldProps) {
   const autoId = useId();
   const inputId = id ?? autoId;
   const messageId = `${inputId}-message`;
@@ -49,7 +36,7 @@ export function TextField({
           id={inputId}
           aria-invalid={error ? true : undefined}
           aria-describedby={message ? messageId : undefined}
-          className={cn(icon && "pl-9")}
+          className={cn(icon && 'pl-9')}
           {...props}
         />
       </div>

@@ -1,18 +1,18 @@
-import { useState, type ReactNode } from "react";
+import { useState, type ReactNode } from 'react';
 
-import { DateChip } from "@/components/DateChip";
-import { EmptyState } from "@/components/EmptyState";
-import { Icon } from "@/components/Icon";
-import { iconNames } from "@/components/icon-paths";
-import { PriorityFlag, type Priority } from "@/components/PriorityFlag";
-import { SectionHeader } from "@/components/SectionHeader";
-import { SidebarGroupLabel, SidebarItem } from "@/components/SidebarItem";
-import { Tag } from "@/components/Tag";
-import { TaskCheckbox } from "@/components/TaskCheckbox";
-import { TaskComposer } from "@/components/TaskComposer";
-import { TaskRow } from "@/components/TaskRow";
-import { TextField } from "@/components/TextField";
-import { Button } from "@/components/ui/button";
+import { DateChip } from '@/components/DateChip';
+import { EmptyState } from '@/components/EmptyState';
+import { Icon } from '@/components/Icon';
+import { iconNames } from '@/components/icon-paths';
+import { PriorityFlag, type Priority } from '@/components/PriorityFlag';
+import { SectionHeader } from '@/components/SectionHeader';
+import { SidebarGroupLabel, SidebarItem } from '@/components/SidebarItem';
+import { Tag } from '@/components/Tag';
+import { TaskCheckbox } from '@/components/TaskCheckbox';
+import { TaskComposer } from '@/components/TaskComposer';
+import { TaskRow } from '@/components/TaskRow';
+import { TextField } from '@/components/TextField';
+import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -20,9 +20,9 @@ import {
   DropdownMenuItems,
   DropdownMenuTrigger,
   type MenuItem,
-} from "@/components/ui/dropdown-menu";
-import { Toaster } from "@/components/ui/sonner";
-import { showToast } from "@/lib/toast";
+} from '@/components/ui/dropdown-menu';
+import { Toaster } from '@/components/ui/sonner';
+import { showToast } from '@/lib/toast';
 
 // Every component in every state from design/system/components/*.preview.html.
 // Served at /gallery in dev only (see main.tsx).
@@ -37,20 +37,18 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 }
 
 function ThemeToggle() {
-  const [dark, setDark] = useState(() =>
-    document.documentElement.classList.contains("dark"),
-  );
+  const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'));
 
   function toggle() {
     const next = !dark;
-    document.documentElement.classList.toggle("dark", next);
-    document.documentElement.style.colorScheme = next ? "dark" : "light";
+    document.documentElement.classList.toggle('dark', next);
+    document.documentElement.style.colorScheme = next ? 'dark' : 'light';
     setDark(next);
   }
 
   return (
     <Button variant="ghost" icon="sun" aria-pressed={dark} onClick={toggle}>
-      {dark ? "Dark" : "Light"}
+      {dark ? 'Dark' : 'Light'}
     </Button>
   );
 }
@@ -60,34 +58,17 @@ function TaskCheckboxDemo() {
     done1: true,
     done4: true,
   });
-  const toggle = (key: string) => () =>
-    setChecked((prev) => ({ ...prev, [key]: !prev[key] }));
+  const toggle = (key: string) => () => setChecked((prev) => ({ ...prev, [key]: !prev[key] }));
   const priorities: Priority[] = [1, 2, 3, 4];
 
   return (
     <div className="flex flex-wrap items-center gap-5 p-2">
       {priorities.map((p) => (
-        <TaskCheckbox
-          key={p}
-          priority={p}
-          checked={checked[p]}
-          onChange={toggle(String(p))}
-          label={`Priority ${p}`}
-        />
+        <TaskCheckbox key={p} priority={p} checked={checked[p]} onChange={toggle(String(p))} label={`Priority ${p}`} />
       ))}
       <span className="w-4" />
-      <TaskCheckbox
-        priority={1}
-        checked={checked.done1}
-        onChange={toggle("done1")}
-        label="Done P1"
-      />
-      <TaskCheckbox
-        priority={4}
-        checked={checked.done4}
-        onChange={toggle("done4")}
-        label="Done P4"
-      />
+      <TaskCheckbox priority={1} checked={checked.done1} onChange={toggle('done1')} label="Done P1" />
+      <TaskCheckbox priority={4} checked={checked.done4} onChange={toggle('done4')} label="Done P4" />
     </div>
   );
 }
@@ -117,40 +98,37 @@ function TagDemo() {
 }
 
 function SidebarDemo() {
-  const [current, setCurrent] = useState("Today");
+  const [current, setCurrent] = useState('Today');
   const item = (name: string) => ({
     active: current === name,
     onClick: () => setCurrent(name),
   });
 
   return (
-    <nav
-      aria-label="Main"
-      className="flex w-(--allod-size-sidebar) flex-col gap-px bg-sidebar p-3"
-    >
-      <SidebarItem icon="inbox" count={4} {...item("Inbox")}>
+    <nav aria-label="Main" className="flex w-(--allod-size-sidebar) flex-col gap-px bg-sidebar p-3">
+      <SidebarItem icon="inbox" count={4} {...item('Inbox')}>
         Inbox
       </SidebarItem>
-      <SidebarItem icon="today" count={6} {...item("Today")}>
+      <SidebarItem icon="today" count={6} {...item('Today')}>
         Today
       </SidebarItem>
-      <SidebarItem icon="upcoming" {...item("Upcoming")}>
+      <SidebarItem icon="upcoming" {...item('Upcoming')}>
         Upcoming
       </SidebarItem>
-      <SidebarItem icon="tag" {...item("Filters & labels")}>
+      <SidebarItem icon="tag" {...item('Filters & labels')}>
         Filters &amp; labels
       </SidebarItem>
       <SidebarGroupLabel>My projects</SidebarGroupLabel>
-      <SidebarItem color="green" count={12} {...item("Home")}>
+      <SidebarItem color="green" count={12} {...item('Home')}>
         Home
       </SidebarItem>
-      <SidebarItem color="blue" count={8} {...item("Work")}>
+      <SidebarItem color="blue" count={8} {...item('Work')}>
         Work
       </SidebarItem>
-      <SidebarItem color="pink" count={0} {...item("Personal")}>
+      <SidebarItem color="pink" count={0} {...item('Personal')}>
         Personal
       </SidebarItem>
-      <SidebarItem color="amber" count={3} {...item("Garden renovation")}>
+      <SidebarItem color="amber" count={3} {...item('Garden renovation')}>
         Garden renovation
       </SidebarItem>
     </nav>
@@ -171,34 +149,25 @@ function SectionHeaderDemo() {
         title="Overdue"
         count={2}
         action={
-          <Button
-            variant="ghost"
-            size="sm"
-            className="text-destructive hover:text-destructive"
-          >
+          <Button variant="ghost" size="sm" className="text-destructive hover:text-destructive">
             Reschedule
           </Button>
         }
       />
-      <SectionHeader
-        title="Next week"
-        count={5}
-        collapsed={collapsed}
-        onToggle={() => setCollapsed(!collapsed)}
-      >
-        {placeholderRow("Task rows go here")}
+      <SectionHeader title="Next week" count={5} collapsed={collapsed} onToggle={() => setCollapsed(!collapsed)}>
+        {placeholderRow('Task rows go here')}
       </SectionHeader>
     </div>
   );
 }
 
 const menuItems: MenuItem[] = [
-  { icon: "edit", label: "Edit task", shortcut: "E" },
-  { icon: "today", label: "Due today", shortcut: "T" },
-  { icon: "sun", label: "Due tomorrow" },
-  { icon: "calendar", label: "Pick a date…" },
-  "-",
-  { heading: "Priority" },
+  { icon: 'edit', label: 'Edit task', shortcut: 'E' },
+  { icon: 'today', label: 'Due today', shortcut: 'T' },
+  { icon: 'sun', label: 'Due tomorrow' },
+  { icon: 'calendar', label: 'Pick a date…' },
+  '-',
+  { heading: 'Priority' },
   {
     custom: (
       <div className="flex gap-0.5 px-1 pt-0.5 pb-1">
@@ -214,15 +183,14 @@ const menuItems: MenuItem[] = [
       </div>
     ),
   },
-  "-",
-  { icon: "archive", label: "Move to project…", shortcut: "V" },
-  { icon: "trash", label: "Delete task", danger: true, shortcut: "⌫" },
+  '-',
+  { icon: 'archive', label: 'Move to project…', shortcut: 'V' },
+  { icon: 'trash', label: 'Delete task', danger: true, shortcut: '⌫' },
 ];
 
 function TaskRowDemo() {
   const [done, setDone] = useState<Record<string, boolean>>({});
-  const toggle = (key: string) => () =>
-    setDone((prev) => ({ ...prev, [key]: !prev[key] }));
+  const toggle = (key: string) => () => setDone((prev) => ({ ...prev, [key]: !prev[key] }));
 
   return (
     <div role="list" className="max-w-170">
@@ -230,10 +198,10 @@ function TaskRowDemo() {
         title="Call the landlord about the boiler"
         priority={1}
         checked={done.a}
-        onToggle={toggle("a")}
-        due={{ label: "Yesterday", status: "overdue" }}
-        labels={[{ name: "home", color: "green" }]}
-        project={{ name: "Home", color: "green" }}
+        onToggle={toggle('a')}
+        due={{ label: 'Yesterday', status: 'overdue' }}
+        labels={[{ name: 'home', color: 'green' }]}
+        project={{ name: 'Home', color: 'green' }}
         moreItems={menuItems}
       />
       <TaskRow
@@ -241,36 +209,31 @@ function TaskRowDemo() {
         description="Check the conflict resolution and the retry backoff"
         priority={2}
         checked={done.b}
-        onToggle={toggle("b")}
-        due={{ label: "Today 14:00", status: "today", time: true }}
+        onToggle={toggle('b')}
+        due={{ label: 'Today 14:00', status: 'today', time: true }}
         subtasks="1/3"
         comments={2}
-        project={{ name: "Work", color: "blue" }}
+        project={{ name: 'Work', color: 'blue' }}
         moreItems={menuItems}
       />
       <TaskRow
         title="Water the plants"
         priority={4}
         checked={done.c}
-        onToggle={toggle("c")}
-        due={{ label: "Tomorrow", status: "tomorrow", recurring: true }}
+        onToggle={toggle('c')}
+        due={{ label: 'Tomorrow', status: 'tomorrow', recurring: true }}
         moreItems={menuItems}
       />
       <TaskRow
         title="Read chapter 4"
         priority={3}
         checked={done.d}
-        onToggle={toggle("d")}
-        due={{ label: "Sat", status: "upcoming" }}
-        labels={[{ name: "reading", color: "violet" }]}
+        onToggle={toggle('d')}
+        due={{ label: 'Sat', status: 'upcoming' }}
+        labels={[{ name: 'reading', color: 'violet' }]}
         moreItems={menuItems}
       />
-      <TaskRow
-        title="Book dentist appointment"
-        checked={!done.e}
-        onToggle={toggle("e")}
-        moreItems={menuItems}
-      />
+      <TaskRow title="Book dentist appointment" checked={!done.e} onToggle={toggle('e')} moreItems={menuItems} />
     </div>
   );
 }
@@ -292,16 +255,11 @@ function TaskComposerDemo() {
     <div className="max-w-150">
       <TaskComposer
         defaultTitle="Buy birthday card for Sam"
-        project={{ name: "Personal", color: "pink" }}
+        project={{ name: 'Personal', color: 'pink' }}
         autoFocus={false}
         onSubmit={(title, details) => {
-          const extra = [
-            details.due,
-            details.priority && `P${details.priority}`,
-          ]
-            .filter(Boolean)
-            .join(", ");
-          showToast(`Added “${title}”${extra ? ` (${extra})` : ""}`);
+          const extra = [details.due, details.priority && `P${details.priority}`].filter(Boolean).join(', ');
+          showToast(`Added “${title}”${extra ? ` (${extra})` : ''}`);
         }}
         onCancel={() => setOpen(false)}
       />
@@ -313,11 +271,7 @@ function MenuDemo() {
   return (
     <div className="flex items-center gap-3">
       <DropdownMenu>
-        <DropdownMenuTrigger
-          render={
-            <Button variant="ghost" icon="more" aria-label="Task actions" />
-          }
-        />
+        <DropdownMenuTrigger render={<Button variant="ghost" icon="more" aria-label="Task actions" />} />
         <DropdownMenuContent>
           <DropdownMenuItems items={menuItems} />
         </DropdownMenuContent>
@@ -331,18 +285,16 @@ function MenuDemo() {
 
 function ToastDemo() {
   function complete() {
-    showToast("1 task completed", {
-      action: { label: "Undo", onClick: () => showToast("Task restored") },
+    showToast('1 task completed', {
+      action: { label: 'Undo', onClick: () => showToast('Task restored') },
     });
   }
 
   return (
     <div className="flex flex-wrap items-center gap-3">
       <Button onClick={complete}>Complete a task</Button>
-      <Button onClick={() => showToast("Moved to Work")}>Move a task</Button>
-      <span className="text-allod-caption text-muted-foreground">
-        Shows at the bottom of the page.
-      </span>
+      <Button onClick={() => showToast('Moved to Work')}>Move a task</Button>
+      <span className="text-allod-caption text-muted-foreground">Shows at the bottom of the page.</span>
     </div>
   );
 }
@@ -358,11 +310,7 @@ export default function Gallery() {
       <Section title="Icon">
         <div className="flex flex-wrap gap-1 text-muted-foreground">
           {iconNames.map((name) => (
-            <span
-              key={name}
-              title={name}
-              className="inline-grid size-9 place-items-center"
-            >
+            <span key={name} title={name} className="inline-grid size-9 place-items-center">
               <Icon name={name} />
             </span>
           ))}
@@ -395,21 +343,9 @@ export default function Gallery() {
 
       <Section title="TextField">
         <div className="grid max-w-140 grid-cols-2 gap-4">
-          <TextField
-            label="Project name"
-            placeholder="e.g. Groceries"
-            hint="Shown in the sidebar."
-          />
-          <TextField
-            icon="search"
-            placeholder="Search tasks"
-            aria-label="Search tasks"
-          />
-          <TextField
-            label="Server URL"
-            defaultValue="todo.local"
-            error="Couldn’t reach this server."
-          />
+          <TextField label="Project name" placeholder="e.g. Groceries" hint="Shown in the sidebar." />
+          <TextField icon="search" placeholder="Search tasks" aria-label="Search tasks" />
+          <TextField label="Server URL" defaultValue="todo.local" error="Couldn’t reach this server." />
           <TextField label="Label name" defaultValue="errands" />
         </div>
       </Section>

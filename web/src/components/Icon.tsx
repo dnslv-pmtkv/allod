@@ -1,6 +1,5 @@
-import { cn } from "@/lib/utils";
-
-import { iconPaths, type IconName } from "./icon-paths";
+import { iconPaths, type IconName } from '@/components/icon-paths';
+import { cn } from '@/lib/utils';
 
 export type { IconName };
 
@@ -13,16 +12,10 @@ export interface IconProps {
   className?: string;
 }
 
-export function Icon({
-  name,
-  size = 20,
-  strokeWidth = 1.75,
-  title,
-  className,
-}: IconProps) {
+export function Icon({ name, size = 20, strokeWidth = 1.75, title, className }: IconProps) {
   return (
     <svg
-      className={cn("inline-block flex-none align-middle", className)}
+      className={cn('inline-block flex-none align-middle', className)}
       width={size}
       height={size}
       viewBox="0 0 24 24"
@@ -31,7 +24,7 @@ export function Icon({
       strokeWidth={strokeWidth}
       strokeLinecap="round"
       strokeLinejoin="round"
-      role={title ? "img" : undefined}
+      role={title ? 'img' : undefined}
       aria-label={title}
       aria-hidden={title ? undefined : true}
     >

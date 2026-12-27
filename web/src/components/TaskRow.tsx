@@ -1,19 +1,19 @@
-import type { ReactNode } from "react";
+import type { ReactNode } from 'react';
 
-import { DateChip, type DueStatus } from "@/components/DateChip";
-import { Icon } from "@/components/Icon";
-import type { Priority } from "@/components/PriorityFlag";
-import { Tag, type LabelColor } from "@/components/Tag";
-import { TaskCheckbox } from "@/components/TaskCheckbox";
-import { Button } from "@/components/ui/button";
+import { DateChip, type DueStatus } from '@/components/DateChip';
+import { Icon } from '@/components/Icon';
+import type { Priority } from '@/components/PriorityFlag';
+import { Tag, type LabelColor } from '@/components/Tag';
+import { TaskCheckbox } from '@/components/TaskCheckbox';
+import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItems,
   DropdownMenuTrigger,
   type MenuItem,
-} from "@/components/ui/dropdown-menu";
-import { cn } from "@/lib/utils";
+} from '@/components/ui/dropdown-menu';
+import { cn } from '@/lib/utils';
 
 export interface TaskRowProps {
   title: ReactNode;
@@ -44,18 +44,18 @@ export interface TaskRowProps {
 }
 
 const dotColor: Record<LabelColor, string> = {
-  slate: "bg-allod-label-slate",
-  red: "bg-allod-label-red",
-  amber: "bg-allod-label-amber",
-  green: "bg-allod-label-green",
-  teal: "bg-allod-label-teal",
-  blue: "bg-allod-label-blue",
-  violet: "bg-allod-label-violet",
-  pink: "bg-allod-label-pink",
+  slate: 'bg-allod-label-slate',
+  red: 'bg-allod-label-red',
+  amber: 'bg-allod-label-amber',
+  green: 'bg-allod-label-green',
+  teal: 'bg-allod-label-teal',
+  blue: 'bg-allod-label-blue',
+  violet: 'bg-allod-label-violet',
+  pink: 'bg-allod-label-pink',
 };
 
 // The row is already surface-hover when these show, so they hover one step darker.
-const actionClasses = "hover:bg-allod-surface-active";
+const actionClasses = 'hover:bg-allod-surface-active';
 
 // Design: design/system/components/TaskRow.md. Render inside an element with role="list".
 // Flat, hairline below; actions fade in on hover or focus within, and stay while their menu is open.
@@ -76,16 +76,14 @@ export function TaskRow({
   moreItems,
   className,
 }: TaskRowProps) {
-  const hasMeta = Boolean(
-    due || subtasks || comments || labels.length || project,
-  );
+  const hasMeta = Boolean(due || subtasks || comments || labels.length || project);
 
   return (
     <div
       role="listitem"
       className={cn(
-        "group/task relative box-border flex min-h-(--allod-size-row-min) items-start gap-2 border-b border-border bg-background px-2 py-2.5",
-        "transition-colors duration-(--allod-duration-fast) ease-(--allod-ease-standard) motion-reduce:transition-none hover:bg-accent",
+        'group/task relative box-border flex min-h-(--allod-size-row-min) items-start gap-2 border-b border-border bg-background px-2 py-2.5',
+        'transition-colors duration-(--allod-duration-fast) ease-(--allod-ease-standard) motion-reduce:transition-none hover:bg-accent',
         className,
       )}
     >
@@ -93,7 +91,7 @@ export function TaskRow({
         <TaskCheckbox
           checked={checked}
           priority={priority}
-          label={typeof title === "string" ? title : undefined}
+          label={typeof title === 'string' ? title : undefined}
           onChange={onToggle}
         />
       </div>
@@ -101,37 +99,26 @@ export function TaskRow({
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
         <div
           className={cn(
-            "text-allod-body wrap-anywhere",
-            checked
-              ? "text-allod-ink-disabled line-through"
-              : "text-foreground",
+            'text-allod-body wrap-anywhere',
+            checked ? 'text-allod-ink-disabled line-through' : 'text-foreground',
           )}
         >
           {title}
         </div>
         {description ? (
-          <div
-            className={cn(
-              "truncate text-allod-small text-muted-foreground",
-              checked && "opacity-60",
-            )}
-          >
+          <div className={cn('truncate text-allod-small text-muted-foreground', checked && 'opacity-60')}>
             {description}
           </div>
         ) : null}
         {hasMeta && (
           <div
             className={cn(
-              "mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-allod-caption text-muted-foreground",
-              checked && "opacity-60",
+              'mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-allod-caption text-muted-foreground',
+              checked && 'opacity-60',
             )}
           >
             {due && (
-              <DateChip
-                status={due.status}
-                recurring={due.recurring}
-                time={due.time}
-              >
+              <DateChip status={due.status} recurring={due.recurring} time={due.time}>
                 {due.label}
               </DateChip>
             )}
@@ -155,13 +142,7 @@ export function TaskRow({
             {project && (
               <span className="ml-auto inline-flex items-center gap-1">
                 {project.name}
-                <span
-                  aria-hidden
-                  className={cn(
-                    "size-2 flex-none rounded-full",
-                    dotColor[project.color ?? "slate"],
-                  )}
-                />
+                <span aria-hidden className={cn('size-2 flex-none rounded-full', dotColor[project.color ?? 'slate'])} />
               </span>
             )}
           </div>
@@ -171,9 +152,9 @@ export function TaskRow({
       {actions && (
         <div
           className={cn(
-            "-my-1 flex gap-0.5 opacity-0",
-            "transition-opacity duration-(--allod-duration-fast) ease-(--allod-ease-standard) motion-reduce:transition-none",
-            "group-focus-within/task:opacity-100 group-hover/task:opacity-100 has-data-popup-open:opacity-100",
+            '-my-1 flex gap-0.5 opacity-0',
+            'transition-opacity duration-(--allod-duration-fast) ease-(--allod-ease-standard) motion-reduce:transition-none',
+            'group-focus-within/task:opacity-100 group-hover/task:opacity-100 has-data-popup-open:opacity-100',
           )}
         >
           <Button
@@ -201,10 +182,7 @@ export function TaskRow({
                     size="sm"
                     icon="more"
                     aria-label="More actions"
-                    className={cn(
-                      actionClasses,
-                      "data-popup-open:bg-allod-surface-active",
-                    )}
+                    className={cn(actionClasses, 'data-popup-open:bg-allod-surface-active')}
                   />
                 }
               />
@@ -213,13 +191,7 @@ export function TaskRow({
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
-            <Button
-              variant="ghost"
-              size="sm"
-              icon="more"
-              aria-label="More actions"
-              className={actionClasses}
-            />
+            <Button variant="ghost" size="sm" icon="more" aria-label="More actions" className={actionClasses} />
           )}
         </div>
       )}

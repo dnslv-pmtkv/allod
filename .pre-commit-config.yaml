@@ -38,6 +38,7 @@ repos:
         files: ^(web|mobile|packages)/.*\.(ts|tsx|js|jsx|mjs|cjs)$
       - id: prettier
         name: prettier
-        entry: web/node_modules/.bin/prettier --write --ignore-unknown
+        # Run from web/ so Prettier resolves the plugins in web/.prettierrc from web/node_modules.
+        entry: bash -c 'cd web && node_modules/.bin/prettier --write --ignore-unknown "${@#web/}"' --
         language: system
-        files: ^(web|mobile|packages)/
+        files: ^web/

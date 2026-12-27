@@ -1,7 +1,7 @@
-import type { ReactNode } from "react";
+import type { ReactNode } from 'react';
 
 // Line icons on a 24px grid, ported from design/system/components/bundle.js.
-const dot = { fill: "currentColor", stroke: "none" } as const;
+const dot = { fill: 'currentColor', stroke: 'none' } as const;
 
 export const iconPaths = {
   inbox: (
@@ -67,9 +67,7 @@ export const iconPaths = {
       <path d="M20 12.5V14a4 4 0 0 1-4 4H4" />
     </>
   ),
-  comment: (
-    <path d="M20 11.5a7.5 7.5 0 0 1-11 6.6L4 19.5l1.4-4.5A7.5 7.5 0 1 1 20 11.5z" />
-  ),
+  comment: <path d="M20 11.5a7.5 7.5 0 0 1-11 6.6L4 19.5l1.4-4.5A7.5 7.5 0 1 1 20 11.5z" />,
   subtasks: (
     <>
       <path d="M6 4v8a3 3 0 0 0 3 3h10" />
@@ -88,9 +86,7 @@ export const iconPaths = {
       <path d="M13.5 6.5l4 4" />
     </>
   ),
-  trash: (
-    <path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a1.5 1.5 0 0 0 1.5 1.5h7A1.5 1.5 0 0 0 17 19l1-12M9 7V4.5h6V7" />
-  ),
+  trash: <path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a1.5 1.5 0 0 0 1.5 1.5h7A1.5 1.5 0 0 0 17 19l1-12M9 7V4.5h6V7" />,
   x: <path d="M6 6l12 12M18 6L6 18" />,
   filter: <path d="M4 6h16M7 12h10M10 18h4" />,
   sun: (

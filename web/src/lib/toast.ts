@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
-import { toast, type ExternalToast } from "sonner";
+import type { ReactNode } from 'react';
+import { toast, type ExternalToast } from 'sonner';
 
 /**
  * Shows a toast, replacing any that is open: the design stacks at most one

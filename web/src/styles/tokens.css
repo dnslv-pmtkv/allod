@@ -35,10 +35,8 @@
   --allod-label-violet: #7c5cc9;
   --allod-label-pink: #c4508f;
   --allod-shadow-sm: 0 1px 2px rgba(20, 21, 23, 0.06);
-  --allod-shadow-md:
-    0 4px 16px rgba(20, 21, 23, 0.08), 0 1px 3px rgba(20, 21, 23, 0.06);
-  --allod-shadow-lg:
-    0 16px 48px rgba(20, 21, 23, 0.16), 0 2px 6px rgba(20, 21, 23, 0.06);
+  --allod-shadow-md: 0 4px 16px rgba(20, 21, 23, 0.08), 0 1px 3px rgba(20, 21, 23, 0.06);
+  --allod-shadow-lg: 0 16px 48px rgba(20, 21, 23, 0.16), 0 2px 6px rgba(20, 21, 23, 0.06);
   --allod-space-0: 0px;
   --allod-space-1: 4px;
   --allod-space-2: 8px;
@@ -66,11 +64,8 @@
   --allod-duration-slow: 320ms;
   --allod-ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --allod-ease-exit: cubic-bezier(0.4, 0, 1, 1);
-  --allod-font-sans:
-    Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui,
-    sans-serif;
-  --allod-font-mono:
-    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --allod-font-sans: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;
+  --allod-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 .dark {
@@ -110,10 +105,8 @@
   --allod-label-violet: #a891ec;
   --allod-label-pink: #e58bbd;
   --allod-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --allod-shadow-md:
-    0 4px 16px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.06);
-  --allod-shadow-lg:
-    0 16px 48px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --allod-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.06);
+  --allod-shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.06);
 }
 
 @theme inline {
