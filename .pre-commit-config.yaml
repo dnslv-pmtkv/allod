@@ -1,3 +1,5 @@
+exclude: (^|/)pnpm-lock\.yaml$
+
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
@@ -31,11 +33,11 @@ repos:
     hooks:
       - id: oxlint
         name: oxlint
-        entry: npx --prefix web -- oxlint --fix
+        entry: web/node_modules/.bin/oxlint --fix
         language: system
         files: ^(web|mobile|packages)/.*\.(ts|tsx|js|jsx|mjs|cjs)$
       - id: prettier
         name: prettier
-        entry: npx --prefix web -- prettier --write --ignore-unknown
+        entry: web/node_modules/.bin/prettier --write --ignore-unknown
         language: system
         files: ^(web|mobile|packages)/
